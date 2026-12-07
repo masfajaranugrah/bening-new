@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const Footer2 = () => {
 	return (
-		<footer className="tj-footer-section footer-2 section-gap-x">
+		<footer className="tj-footer-section footer-2">
 			<div className="footer-top">
 				<div className="container">
 					<div className="row">
