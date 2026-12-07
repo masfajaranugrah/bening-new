@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import Footer2 from "@/components/layout/footer/Footer2";
 import Header from "@/components/layout/header/Header";
 import HeroInner from "@/components/sections/hero/HeroInner";
@@ -6,16 +8,13 @@ import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import Image from "next/image";
 
-const galleryImages = [
-	"/images/team/WhatsApp Image 2022-11-10 at 14.18.14.jpeg",
-	"/images/team/WhatsApp Image 2022-11-10 at 14.16.38 (1).jpeg",
-	"/images/team/WhatsApp Image 2022-11-08 at 19.02.45.jpeg",
-	"/images/team/WhatsApp Image 2022-11-03 at 14.27.33.jpeg",
-	"/images/team/WhatsApp Image 2022-10-03 at 20.03.19.jpeg",
-	"/images/team/WhatsApp Image 2022-10-31 at 08.19.55.jpeg",
-	"/images/team/WhatsApp Image 2022-10-02 at 20.43.43.jpeg",
-	"/images/team/WhatsApp Image 2022-09-17 at 22.13.01.jpeg",
-];
+const teamDir = path.join(process.cwd(), "public/images/team");
+const galleryImages = fs.existsSync(teamDir)
+	? fs.readdirSync(teamDir)
+		.filter((f) => /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f))
+		.sort()
+		.map((f) => "/images/team/" + f)
+	: [];
 
 export default function Gallery() {
 	return (
@@ -32,10 +31,7 @@ export default function Gallery() {
 							<div className="container">
 								<div className="row">
 									{galleryImages.map((src, idx) => (
-										<div
-											key={idx}
-											className="col-xl-3 col-md-6 col-sm-6"
-										>
+										<div key={idx} className="col-xl-3 col-md-6 col-sm-6">
 											<div className="gallery-item">
 												<Image
 													src={src}
