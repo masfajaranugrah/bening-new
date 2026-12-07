@@ -19,7 +19,6 @@ export default function Home() {
 			<div id="smooth-wrapper">
 				<div id="smooth-content">
 					<main>
-						<div className="top-space-15"></div>
 						<Hero2 />
 						<About8 />
 						<Services />

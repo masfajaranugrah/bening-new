@@ -34,6 +34,16 @@ START: Theme Slider CSS
 	}
 }
 
+// Full-width layout for the homepage Hero2 only.
+.hero2-section {
+	margin: 0;
+	border-radius: 0;
+	@media #{$sm, $xs} {
+		margin: 0;
+		border-radius: 0;
+	}
+}
+
 .tj-slider-item {
 	min-height: 92.5vh;
 	background-color: #0c1e21;

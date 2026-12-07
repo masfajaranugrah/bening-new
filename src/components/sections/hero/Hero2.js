@@ -21,7 +21,7 @@ const Hero2 = () => {
 		}
 	];
 	return (
-		<section className="tj-slider-section">
+		<section className="tj-slider-section hero2-section">
 			<Swiper
 				slidesPerView={1}
 				spaceBetween={0}
