@@ -1,0 +1,21 @@
+import { gsap, ScrollSmoother } from "@/libs/gsap.config";
+
+const initSmoothScroller = contanerRef => {
+	const animItems = gsap.utils.toArray("#smooth-wrapper");
+	if (animItems.length) {
+		gsap.config({
+			nullTargetWarn: false,
+		});
+
+		ScrollSmoother.create({
+			content: "#smooth-content",
+			wrapper: "#smooth-wrapper",
+			smooth: 1,
+			effects: true,
+			smoothTouch: false,
+			ignoreMobileResize: true,
+		});
+	}
+};
+
+export default initSmoothScroller;
